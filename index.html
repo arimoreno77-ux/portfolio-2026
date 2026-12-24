@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ramon Ariel Moreno — Portfolio 2026</title>
-  <link rel="icon" type="image/png" href="log.png">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -29,7 +28,6 @@
       background-color: #F4F1EA;
       color: #000000;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
     }
     .brutalist-box {
       border: 4px solid #000000;
@@ -53,39 +51,16 @@
       transform: translate(2px, 2px);
       box-shadow: 2px 2px 0px #000000;
     }
-    @keyframes slideFromTop { 
-      0% { opacity: 0; transform: translateY(-20px); background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255, 255, 255, 0.4); } 
-      100% { opacity: 1; transform: translateY(0); background: #000000; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); border-color: #000000; } 
-    }
-    @keyframes slideFromLeft { 
-      0% { opacity: 0; transform: translateX(-30px); background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255, 255, 255, 0.5); } 
-      100% { opacity: 1; transform: translateX(0); background: #FFFFFF; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); border-color: #000000; } 
-    }
-    @keyframes slideFromRight { 
-      0% { opacity: 0; transform: translateX(30px); background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255, 255, 255, 0.5); } 
-      100% { opacity: 1; transform: translateX(0); background: #FFFFFF; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); border-color: #000000; } 
-    }
-    @keyframes slideFromBottom { 
-      0% { opacity: 0; transform: translateY(30px); background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255, 255, 255, 0.5); } 
-      100% { opacity: 1; transform: translateY(0); background: #FFFFFF; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); border-color: #000000; } 
-    }
-    
-    .anim-top, .anim-left, .anim-bottom, .anim-right, .anim-diagonal-photo {
-      opacity: 0;
-      will-change: transform, opacity, backdrop-filter;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-    body.loaded .anim-top { animation: slideFromTop 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.0s forwards; }
-    body.loaded .anim-left { animation: slideFromLeft 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.08s forwards; }
-    body.loaded .anim-bottom { animation: slideFromBottom 1.4s cubic-bezier(0.33, 1, 0.68, 1) 0.16s forwards; }
-    body.loaded .anim-right { animation: slideFromRight 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.24s forwards; }
-
-    @keyframes slideFromBottomRightDiagonal { 
-      0% { opacity: 0; transform: translate(50px, 50px); background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255, 255, 255, 0.4); } 
-      100% { opacity: 1; transform: translate(0, 0); background: #000000; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); border-color: #000000; } 
-    }
-    body.loaded .anim-diagonal-photo { animation: slideFromBottomRightDiagonal 1.5s cubic-bezier(0.33, 1, 0.68, 1) 0.3s forwards; }
+    @keyframes slideFromTop { 0% { opacity: 0; transform: translateY(-20px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes slideFromLeft { 0% { opacity: 0; transform: translateX(-30px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes slideFromRight { 0% { opacity: 0; transform: translateX(30px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes slideFromBottom { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    .anim-top { animation: slideFromTop 0.5s ease-out forwards; }
+    .anim-left { animation: slideFromLeft 0.6s ease-out 0.2s forwards; opacity: 0; }
+    .anim-bottom { animation: slideFromBottom 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; opacity: 0; }
+    .anim-right { animation: slideFromRight 0.6s ease-out 0.6s forwards; opacity: 0; }
+    @keyframes slideFromBottomRightDiagonal { 0% { opacity: 0; transform: translate(50px, 50px); } 100% { opacity: 1; transform: translate(0, 0); } }
+    .anim-diagonal-photo { animation: slideFromBottomRightDiagonal 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards; opacity: 0; }
     @keyframes marqueeLeft {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -108,62 +83,30 @@
       width: max-content;
       animation: marqueeLeft 35s linear infinite reverse;
     }
-    @keyframes cameraFlash {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    .flash-active {
-      animation: cameraFlash 0.25s steps(2, start) forwards;
-    }
   </style>
 </head>
 <body class="min-h-screen bg-[#F4F1EA] text-black p-4 md:p-10 selection:bg-[#E61C1C] selection:text-white">
-  <!-- Loader / Pantalla de Carga (Phase 1 & 2 - Split Curtain) -->
-  <div id="loader-screen" class="fixed inset-0 z-[10000] pointer-events-auto flex font-mono select-none overflow-hidden">
-    <!-- Left Half Curtain -->
-    <div id="loader-left" class="absolute inset-y-0 left-0 w-[calc(50%+1px)] bg-[#000000] overflow-hidden backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
-    <!-- Right Half Curtain -->
-    <div id="loader-right" class="absolute inset-y-0 right-0 w-[calc(50%+1px)] bg-[#000000] overflow-hidden backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
-    
-    <!-- Content Overlay -->
-    <div id="loader-content" class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center space-y-4 transition-opacity duration-300">
-      <div class="max-w-3xl px-6 space-y-4">
-        <div id="loader-line1" class="text-xl md:text-3xl font-black text-[#E61C1C] tracking-widest uppercase">
-          RAMON_ARIEL_MORENO/ <span id="loader-counter">100</span>
-        </div>
-        <div id="loader-line2" class="text-base md:text-xl font-bold text-white tracking-wider uppercase opacity-90">
-          &gt; DISEÑO, CÓDIGO Y ALMA/
-        </div>
-      </div>
-      <div class="absolute bottom-10 font-mono text-xs text-neutral-500 tracking-widest uppercase">
-        [INICIALIZANDO_SECUENCIA_DE_INICIO_2026]
-      </div>
-    </div>
-  </div>
-
-  <!-- Camera Flash Overlay -->
-  <div id="camera-flash" class="fixed inset-0 bg-white pointer-events-none z-[9999] opacity-0"></div>
   
   <!-- Streetwear / E-Commerce Drop Ticker Bar -->
   <div class="anim-top border-4 border-black bg-black text-white py-2 px-4 mb-6 shadow-[4px_4px_0px_0px_#E61C1C] flex justify-between items-center font-mono text-xs uppercase tracking-widest overflow-visible relative">
-    <span class="text-[#E61C1C] font-black">● ACTIVO_2026//</span>
+    <span class="text-[#E61C1C] font-black">● PORTFOLIO ACTIVO 2026</span>
     <span class="hidden sm:inline">// DISEÑO Y CONSTRUCCIÓN DE PRODUCTO // ACCESO GLOBAL</span>
     <span class="bg-[#E61C1C] text-white px-3 py-1 font-bold border-2 border-black shadow-[2px_2px_0px_0px_#FFFFFF] rotate-2 inline-block">ESTADO: DISPONIBLE</span>
   </div>
 
   <!-- Header / Brand Nav -->
-  <header class="anim-left border-4 border-black bg-white p-4 md:p-6 mb-8 shadow-[8px_8px_0px_0px_#000000] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+  <header class="anim-left border-4 border-black bg-white p-6 mb-8 shadow-[8px_8px_0px_0px_#000000] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
     <div>
       <div class="font-mono text-xs uppercase bg-[#E61C1C] text-white px-2 py-1 inline-block font-black mb-2 border-2 border-black">
         LABORATORIO DE PROYECTOS
       </div>
-      <h1 class="text-2xl md:text-5xl whitespace-nowrap font-black uppercase tracking-tight">
+      <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tighter">
         Ramon Ariel Moreno
       </h1>
     </div>
     <div class="flex flex-wrap items-center gap-4 font-mono text-sm">
       <a
-        href="./CONTEXT.md"
+        href="./CONTENT.md"
         target="_blank"
         rel="noreferrer"
         class="border-3 border-black bg-[#F4F1EA] px-4 py-2 font-black shadow-[3px_3px_0px_0px_#000000] cursor-pointer transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 no-underline inline-block text-black"
@@ -171,9 +114,7 @@
         CONTEXT.MD [AI]
       </a>
       <a
-        href="https://wa.me/5491161268338?text=Hola%20Ramon,%20vi%20tu%20portfolio"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="mailto:ramon@example.com"
         class="brutalist-button px-5 py-2 uppercase font-black text-sm no-underline inline-block"
       >
         CONSULTA_RÁPIDA ↗
@@ -193,14 +134,13 @@
           <span class="inline-block bg-black text-white font-mono text-xs px-3 py-1 mb-6 uppercase tracking-widest border-2 border-black">
             UX/UI Designer &amp; Design Engineer / Product Builder
           </span>
-           <p class="text-2xl md:text-4xl font-black leading-tight uppercase tracking-tight mb-6">
-             DISEÑO COSAS CON RAZÓN PARA EXISTIR_PROBLEMAS REALES, PERSONAS REALES Y EL CRITERIO PARA CREAR CON ALMA+
-           </p>
+          <p class="text-2xl md:text-4xl font-black leading-tight uppercase tracking-tight mb-6">
+            DISEÑO COSAS QUE TIENEN UNA RAZÓN PARA EXISTIR: PROBLEMAS REALES, PERSONAS REALES Y EL CRITERIO PARA CREAR CON ALMA.
+          </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t-4 border-black">
           <a
             href="#"
-            id="open-cv-btn"
             class="border-3 border-black bg-[#F4F1EA] hover:bg-black hover:text-white px-6 py-3 uppercase text-center font-black text-sm tracking-wider shadow-[4px_4px_0px_0px_#000000] transition-all no-underline"
           >
             VER CV / CURRICULUM
@@ -221,12 +161,20 @@
         <div class="absolute top-2 right-2 font-mono text-[10px] text-[#E61C1C] font-black border border-[#E61C1C] px-1">
           FOTO_REF_FALTANTE
         </div>
-        <div class="my-auto py-4 text-center border-2 border-dashed border-[#F4F1EA]/40 p-4 bg-neutral-900 flex justify-center items-center">
-          <img src="./Ariel 1 1.jpg" alt="Ariel 1 Icon Editor" class="w-full h-auto object-contain border-2 border-black shadow-[4px_4px_0px_0px_#E61C1C]" />
+        <div class="my-auto py-8 text-center border-2 border-dashed border-[#F4F1EA]/40 p-6 bg-neutral-900">
+          <div class="font-mono text-xs tracking-widest text-[#E61C1C] mb-2 font-bold">
+            [FOTO_DE_PERFIL]
+          </div>
+          <div class="text-xl font-black uppercase tracking-wider mb-2">
+            RAMON ARIEL MORENO
+          </div>
+          <div class="font-mono text-xs text-neutral-400">
+            // 34.6037° S, 58.3816° W
+          </div>
         </div>
         <div class="font-mono text-xs text-neutral-300 pt-4 border-t border-neutral-800 flex justify-between">
-          <span>1_bit/</span>
-          <span class="text-[#E61C1C] font-bold">Pixel/PNG</span>
+          <span>EDICIÓN: 1/1</span>
+          <span class="text-[#E61C1C] font-bold">VERIFICADO</span>
         </div>
       </div>
     </section>
@@ -270,7 +218,7 @@
 
     <!-- Projects Section - Streetwear E-Commerce Grid -->
     <section class="space-y-6">
-      <div class="pt-2 pb-4 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-4 border-black">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-4 border-black pb-4">
         <div>
           <span class="font-mono text-xs bg-[#E61C1C] text-white px-3 py-1 font-black uppercase border-2 border-black shadow-[4px_4px_0px_0px_#000000] rotate-2 inline-block">
             SELECCIÓN DE TRABAJOS // DESTACADOS 03
@@ -279,114 +227,107 @@
             PROYECTOS DESTACADOS [3]
           </h2>
         </div>
-        <div class="sticky top-0 z-40 bg-black text-white font-mono text-xs font-bold border-2 border-black px-3 py-1 shadow-[3px_3px_0px_0px_#FFFFFF]">
+        <div class="font-mono text-xs font-bold bg-white border-2 border-black px-3 py-1 shadow-[3px_3px_0px_0px_#000000]">
           ORDENAR POR: MAYOR IMPACTO
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Project 1 -->
-        <div class="sticky top-10 z-10 mb-6 bg-white border-4 border-black p-4 shadow-[6px_6px_0px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
-          <div class="absolute -top-[4px] -right-[4px] md:top-0 md:right-0 bg-black group-hover:bg-[#E61C1C] text-white font-mono text-[10px] font-black px-2 py-0.5 border-l-2 border-b-2 border-black z-10 transition-colors">
+        <div class="bg-neutral-900 text-white border border-zinc-800 p-6 shadow-[4px_4px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
+          <div class="absolute top-0 right-0 bg-[#E61C1C] text-white font-mono text-xs font-black px-3 py-1 border-b border-l border-zinc-800 z-10">
             SKU: RM-01
           </div>
           <div>
-            <!-- Clean Image Mockup for ResetAr -->
-            <div class="aspect-video w-full relative mb-3 border-2 border-black shadow-[3px_3px_0px_0px_#000000] bg-neutral-900 overflow-hidden">
-              <img src="porfolio/reseteAR.jpg" alt="ResetAr Preview" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" />
+            <!-- Preview Frame Image Container -->
+            <div class="h-56 overflow-hidden relative mb-6 border-2 border-zinc-800 bg-black">
+              <img src="porfolio/reseteAR.jpg" alt="Sistema de Diseño" class="w-full h-full object-cover object-top grayscale contrast-125 hover:grayscale-0 transition-all duration-300" />
             </div>
 
-            <div class="font-mono text-[10px] text-[#E61C1C] font-black mb-1 uppercase">
-              ITEM 01 // APP // 2022
+            <div class="font-mono text-xs text-[#E61C1C] font-black mb-2 uppercase">
+              ITEM 01 // LANZADO
             </div>
-            <h3 class="text-xl font-black uppercase mb-2 tracking-tight group-hover:text-[#E61C1C] transition-colors">
-              RESETEAR //
+            <h3 class="text-2xl font-black uppercase mb-3 tracking-tight italic text-white group-hover:text-[#E61C1C] transition-colors">
+              Sistema de Diseño y Arquitectura
             </h3>
-            <p class="text-neutral-700 text-xs leading-relaxed mb-3 font-medium">
-              Acompañamiento empático y orientación confiable para el camino de regreso al bienestar corporal.
+            <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-medium">
+              Sistema de diseño escalable con tokens tipográficos, componentes atómicos y documentación interactiva para productos digitales complejos.
             </p>
-            <ul class="text-[11px] font-mono text-neutral-800 space-y-1 mb-3 border-l-2 border-[#E61C1C] pl-2">
-              <li>• <strong class="text-black">Autotest:</strong> Evaluación y prevención.</li>
-              <li>• <strong class="text-black">Ayunos:</strong> Temporizadores y glucosa.</li>
-              <li>• <strong class="text-black">Plan Nutricional:</strong> Programas 7/14/21 días.</li>
-            </ul>
           </div>
           <div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">UX/UI Mobile</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Design System</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Prototipado</span>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-xs font-mono font-black bg-neutral-800 text-white border-2 border-zinc-700 px-2.5 py-1">UX/UI Design</span>
+              <span class="text-xs font-mono font-black bg-neutral-800 text-white border-2 border-zinc-700 px-2.5 py-1">Frontend</span>
+              <span class="text-xs font-mono font-black bg-neutral-800 text-white border-2 border-zinc-700 px-2.5 py-1">Design Tokens</span>
             </div>
+            <a
+              href="#"
+              class="block text-center bg-[#E61C1C] text-white hover:bg-white hover:text-black border-2 border-black py-3 font-mono text-xs font-black uppercase tracking-wider shadow-[4px_4px_0px_0px_#000000] transition-colors no-underline"
+            >
+              INSPECCIONAR / VER →
+            </a>
           </div>
         </div>
 
         <!-- Project 2 -->
-        <div class="sticky top-10 z-20 mb-6 bg-white border-4 border-black p-4 shadow-[6px_6px_0px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
-          <div class="absolute -top-[4px] -right-[4px] md:top-0 md:right-0 bg-black group-hover:bg-[#E61C1C] text-white font-mono text-[10px] font-black px-2 py-0.5 border-l-2 border-b-2 border-black transition-colors">
+        <div class="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
+          <div class="absolute top-0 right-0 bg-black text-white font-mono text-xs font-black px-3 py-1 border-l-3 border-b-3 border-black">
             SKU: RM-02
           </div>
           <div>
-            <!-- Clean Iframe Container for Project 2 -->
-            <div class="aspect-video w-full relative mb-3 border-2 border-black shadow-[3px_3px_0px_0px_#000000] bg-neutral-900 overflow-hidden">
-              <iframe src="https://skatepark-villa-luro.vercel.app/" title="Skatepark Villa Luro" frameBorder="0" scrolling="no" class="w-full h-full object-cover overflow-hidden border-0 grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none"></iframe>
+            <div class="font-mono text-xs text-[#E61C1C] font-black mb-2">
+              ITEM 02 // LANZADO
             </div>
-
-            <div class="font-mono text-[10px] text-[#E61C1C] font-black mb-1 uppercase">
-              ITEM 02 // WEB // 2025
-            </div>
-            <h3 class="text-xl font-black uppercase mb-2 tracking-tight group-hover:text-[#E61C1C] transition-colors">
-              Skatepark Villa Luro //
+            <h3 class="text-2xl font-black uppercase mb-3 tracking-tight group-hover:text-[#E61C1C] transition-colors">
+              Desarrollo de Producto y Flujos
             </h3>
-            <p class="text-neutral-700 text-xs leading-relaxed mb-3 font-medium">
-              Plataforma web comunitaria para la pista de Villa Luro:
+            <p class="text-neutral-700 text-sm leading-relaxed mb-6 font-medium">
+              Desarrollo de herramientas de productividad y flujos de trabajo automatizados para equipos de diseño y desarrollo.
             </p>
-            <ul class="text-[11px] font-mono text-neutral-800 space-y-1 mb-3 border-l-2 border-[#E61C1C] pl-2">
-              <li>• <strong class="text-black">Clases &amp; Eventos:</strong> Sesiones personalizadas/grupales y agenda de actividades.</li>
-              <li>• <strong class="text-black">Mantenimiento:</strong> Sistema de donaciones para el cuidado de la pista.</li>
-              <li>• <strong class="text-black">Comunidad:</strong> Muro interactivo de mensajes y guía de buenas prácticas.</li>
-            </ul>
           </div>
           <div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Web Development</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Database Systems</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Fullstack</span>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">Product Design</span>
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">System Architecture</span>
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">React</span>
             </div>
+            <a
+              href="#"
+              class="block text-center bg-black text-white hover:bg-[#E61C1C] border-3 border-black py-3 font-mono text-xs font-black uppercase tracking-wider shadow-[4px_4px_0px_0px_#000000] transition-colors no-underline"
+            >
+              INSPECCIONAR / VER →
+            </a>
           </div>
         </div>
 
         <!-- Project 3 -->
-        <div class="sticky top-10 z-30 mb-6 bg-white border-4 border-black p-4 shadow-[6px_6px_0px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
-          <div class="absolute -top-[4px] -right-[4px] md:top-0 md:right-0 bg-black group-hover:bg-[#E61C1C] text-white font-mono text-[10px] font-black px-2 py-0.5 border-l-2 border-b-2 border-black transition-colors">
+        <div class="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_#000000] flex flex-col justify-between relative group hover:-translate-y-1 transition-transform">
+          <div class="absolute top-0 right-0 bg-black text-white font-mono text-xs font-black px-3 py-1 border-l-3 border-b-3 border-black">
             SKU: RM-03
           </div>
           <div>
-            <!-- Clean Image Mockup for Project 3 -->
-            <div class="aspect-video w-full relative mb-3 border-2 border-black shadow-[3px_3px_0px_0px_#000000] bg-neutral-900 overflow-hidden">
-              <img src="image 2.jpg" alt="Motor de Prototipado" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" />
+            <div class="font-mono text-xs text-[#E61C1C] font-black mb-2">
+              ITEM 03 // LANZADO
             </div>
-
-            <div class="font-mono text-[10px] text-[#E61C1C] font-black mb-1 uppercase">
-              ITEM 03 // WEB // 2026
-            </div>
-            <h3 class="text-xl font-black uppercase mb-2 tracking-tight group-hover:text-[#E61C1C] transition-colors">
-              MOVIMIENTO LIBERACION NACIONAL//
+            <h3 class="text-2xl font-black uppercase mb-3 tracking-tight group-hover:text-[#E61C1C] transition-colors">
+              Motor de Prototipado
             </h3>
-            <p class="text-neutral-700 text-xs leading-relaxed mb-3 font-medium">
-              Plataforma institucional para la difusión y participación comunitaria:
+            <p class="text-neutral-700 text-sm leading-relaxed mb-6 font-medium">
+              Prototipado rápido de interfaces de alta fidelidad con microinteracciones y validación temprana de usabilidad.
             </p>
-            <ul class="text-[11px] font-mono text-neutral-800 space-y-1 mb-3 border-l-2 border-[#E61C1C] pl-2">
-              <li>• <strong class="text-black">Identidad:</strong> Misión, visión y referentes del movimiento.</li>
-              <li>• <strong class="text-black">Proyectos de Ley:</strong> Documentación y archivos PDF para descarga.</li>
-              <li>• <strong class="text-black">Participación:</strong> Sección de comentarios e interacción comunitaria.</li>
-            </ul>
           </div>
           <div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">UX Audit</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Editorial Design</span>
-              <span class="text-[10px] font-mono font-black bg-[#F4F1EA] border-2 border-black px-2 py-0.5 shadow-[2px_2px_0px_0px_#000000]">Design System</span>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">Interface Design</span>
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">Prototyping</span>
+              <span class="text-xs font-mono font-black bg-[#F4F1EA] border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#000000]">TypeScript</span>
             </div>
+            <a
+              href="#"
+              class="block text-center bg-black text-white hover:bg-[#E61C1C] border-3 border-black py-3 font-mono text-xs font-black uppercase tracking-wider shadow-[4px_4px_0px_0px_#000000] transition-colors no-underline"
+            >
+              INSPECCIONAR / VER →
+            </a>
           </div>
         </div>
       </div>
@@ -396,13 +337,12 @@
     <section class="bg-white border-4 border-black p-8 md:p-12 shadow-[8px_8px_0px_0px_#000000] mb-12">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         <div>
-          <span class="font-mono text-xs bg-[#E61C1C] text-white px-3 py-1 uppercase font-black border-2 border-black shadow-[2px_2px_0px_0px_#000000] rotate-2 inline-block">DESPLIEGUE // DISPONIBILIDAD</span>
+          <span class="font-mono text-xs bg-[#E61C1C] text-white px-3 py-1 uppercase font-black border-2 border-black shadow-[2px_2px_0px_0px_#000000] rotate-2 inline-block">CHECKOUT // CONEXIÓN DIRECTA</span>
           <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight mt-3 mb-4">
-            ¿LISTO PARA LLEVAR TU IDEA A LA REALIDAD?
+            ¿LISTO PARA COLABORAR?
           </h2>
           <p class="text-neutral-700 text-base font-medium">
-            <span class="inline md:hidden">Diseñado y desarrollado con foco en escala, rendimiento y precisión visual, mostrando la identidad real de cada proyecto/persona//</span>
-            <span class="hidden md:inline">Diseñado y desarrollado con foco en escala, rendimiento y precisión visual, mostrando la identidad real de cada proyecto.</span>
+            Disponible para sistemas de diseño, arquitectura y construcción de productos de alto rendimiento.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4 justify-end">
@@ -415,9 +355,7 @@
             LINKEDIN ↗
           </a>
           <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=arimoreno77@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:ramon@example.com"
             class="brutalist-button px-6 py-3 font-mono text-sm uppercase text-center no-underline"
           >
             ENVIAR EMAIL
@@ -428,212 +366,12 @@
   </main>
 
   <footer class="max-w-7xl mx-auto border-t-4 border-black pt-6 pb-12 flex flex-col md:flex-row justify-between items-center font-mono text-xs gap-4">
-    <div class="group cursor-pointer">
-      <span>© 2026 Ramon Ariel Moreno.</span>
-      <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-block ml-1">Y TODOS LOS DERECHOS RESERVADOS.</span>
-    </div>
+    <div>© 2026 Ramon Ariel Moreno. TODOS LOS DERECHOS RESERVADOS.</div>
     <div class="flex gap-4 font-bold">
-      <span>PORTFOLIO_URBANO_HUMANO</span>
-      <span class="text-[#E61C1C]">// HTML + TAILWIND CDN</span>
+      <span>PORTFOLIO_URBANO_STREETWEAR</span>
+      <span class="text-[#E61C1C]">// HTML INDEPENDIENTE + TAILWIND CDN</span>
     </div>
   </footer>
-
-  <!-- Toasty! Widget -->
-  <div id="toasty-widget" class="fixed bottom-0 right-0 z-50 pointer-events-auto cursor-pointer translate-y-1/2" style="transform: translate(100%, 100%); transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.3, 1);">
-    <div class="relative">
-      <div id="toasty-bubble" class="absolute -top-3 left-4 bg-[#E61C1C] text-white font-black text-xs uppercase px-2 py-1 border-2 border-black shadow-[2px_2px_0px_0px_#000000] rotate-[-6deg] opacity-0 transition-opacity">
-        TOASTY!
-      </div>
-      <img src="porfolio/ramon-removebg-preview.png" alt="Ramon Toasty" class="h-[160px] w-auto object-contain select-none" />
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Loader sequence & Decipher / Progressive Reveal & Stagger reveal (Phase 1 & Phase 2)
-      const loader = document.getElementById('loader-screen');
-      const counterEl = document.getElementById('loader-counter');
-      const line1El = document.getElementById('loader-line1');
-      const line2El = document.getElementById('loader-line2');
-      
-      const originalText2 = "> DISEÑO, CÓDIGO Y ALMA/";
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/+><#";
-      
-      let count = 100;
-      
-      const loaderInterval = setInterval(() => {
-        count -= 2; // +1.0s total duration (~2.0s total)
-        if (count < 0) count = 0;
-        if (counterEl) {
-          counterEl.textContent = count < 10 ? `0${count}` : count;
-        }
-
-        // Progressive reveal in 3 stages:
-        // Stage 1 (100% to 66%): "RAMON_" + scrambled remainder
-        // Stage 2 (65% to 33%): "RAMON_ARIEL_" + scrambled remainder
-        // Stage 3 (32% to 00%): "RAMON_ARIEL_MORENO/"
-        let prefix1 = "";
-        let remainderLength = 13;
-        if (count > 65) {
-          prefix1 = "RAMON_";
-          remainderLength = 13;
-        } else if (count > 32) {
-          prefix1 = "RAMON_ARIEL_";
-          remainderLength = 7;
-        } else {
-          prefix1 = "RAMON_ARIEL_MORENO/";
-          remainderLength = 0;
-        }
-
-        let scrambledRemainder = "";
-        for (let i = 0; i < remainderLength; i++) {
-          scrambledRemainder += chars[Math.floor(Math.random() * chars.length)];
-        }
-
-        if (line1El) {
-          line1El.innerHTML = `${prefix1}${scrambledRemainder} <span id="loader-counter">${count < 10 ? `0${count}` : count}</span>`;
-        }
-
-        if (line2El) {
-          if (count > 32) {
-            let scrambled2 = "> ";
-            for (let i = 0; i < 18; i++) {
-              scrambled2 += chars[Math.floor(Math.random() * chars.length)];
-            }
-            line2El.textContent = scrambled2;
-          } else {
-            line2El.textContent = originalText2;
-          }
-        }
-
-        if (count <= 0) {
-          clearInterval(loaderInterval);
-          if (counterEl) counterEl.textContent = "00";
-          if (line1El) line1El.innerHTML = `RAMON_ARIEL_MORENO/ 00`;
-
-          // Sweep & Split Curtain Wipe (Phase 2) synchronized at 00%
-          setTimeout(() => {
-            const leftCurtain = document.getElementById('loader-left');
-            const rightCurtain = document.getElementById('loader-right');
-            const contentOverlay = document.getElementById('loader-content');
-            
-            if (contentOverlay) contentOverlay.style.opacity = '0';
-            if (leftCurtain) leftCurtain.style.transform = 'translateX(-100%)';
-            if (rightCurtain) rightCurtain.style.transform = 'translateX(100%)';
-
-            // Start stagger reveal instantly as curtains begin splitting
-            document.body.classList.add('loaded');
-
-            setTimeout(() => {
-              if (loader) loader.remove();
-            }, 750);
-          }, 150);
-        }
-      }, 40);
-
-      const widget = document.getElementById('toasty-widget');
-      const bubble = document.getElementById('toasty-bubble');
-      const flashOverlay = document.getElementById('camera-flash');
-      let hideTimeout = null;
-
-      function triggerFlash() {
-        if (flashOverlay) {
-          flashOverlay.classList.add('flash-active');
-          setTimeout(() => {
-            flashOverlay.classList.remove('flash-active');
-          }, 250);
-        }
-      }
-
-      function showToasty() {
-        widget.style.transform = 'translate(20%, 20%)';
-        if (bubble) bubble.style.opacity = '1';
-        
-        if (hideTimeout) clearTimeout(hideTimeout);
-        hideTimeout = setTimeout(() => {
-          hideToasty();
-        }, 1500);
-      }
-
-      function hideToasty() {
-        if (hideTimeout) clearTimeout(hideTimeout);
-        widget.style.transform = 'translate(100%, 100%)';
-        if (bubble) bubble.style.opacity = '0';
-      }
-
-      widget.addEventListener('click', () => {
-        triggerFlash();
-        hideToasty();
-      });
-
-      setTimeout(() => {
-        showToasty();
-        setInterval(() => {
-          showToasty();
-        }, 35000);
-      }, 15000);
-
-      // CV Modal logic
-      const openCvBtn = document.getElementById('open-cv-btn');
-      const cvModal = document.getElementById('cv-modal');
-      const closeCvBtn = document.getElementById('close-cv-modal');
-
-      if (openCvBtn && cvModal && closeCvBtn) {
-        openCvBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          cvModal.classList.remove('hidden');
-        });
-
-        closeCvBtn.addEventListener('click', () => {
-          cvModal.classList.add('hidden');
-        });
-
-        cvModal.addEventListener('click', (e) => {
-          if (e.target === cvModal) {
-            cvModal.classList.add('hidden');
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !cvModal.classList.contains('hidden')) {
-            cvModal.classList.add('hidden');
-          }
-        });
-      }
-    });
-  </script>
-
-  <!-- CV Modal -->
-  <div id="cv-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
-    <div class="bg-[#F4F1EA] border-4 border-black w-full max-w-3xl w-fit mx-auto max-h-[90vh] flex flex-col shadow-[12px_12px_0px_0px_#000000]">
-      <!-- Modal Header -->
-      <div class="bg-black text-white px-6 py-4 flex justify-between items-center border-b-4 border-black font-mono">
-        <span class="text-xs md:text-sm font-black uppercase tracking-wider text-[#E61C1C]">CURRICULUM_VITAE // 1.1</span>
-        <div class="flex items-center gap-3">
-          <a
-            href="cv-1.jpg"
-            download="CV_Ramon_Ariel_Moreno.jpg"
-            target="_self"
-            onclick="event.preventDefault(); fetch('cv-1.jpg').then(res => res.blob()).then(blob => { const url = window.URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'CV_Ramon_Ariel_Moreno.jpg'; document.body.appendChild(a); a.click(); document.body.removeChild(a); window.URL.revokeObjectURL(url); }).catch(() => { window.location.href = 'cv-1.jpg'; });"
-            class="border-2 border-neutral-700 bg-neutral-900 text-white hover:bg-white hover:text-black px-4 py-1.5 text-xs font-black uppercase tracking-wider transition-all shadow-[2px_2px_0px_0px_#000000] no-underline inline-flex items-center gap-1"
-          >
-            [ DESCARGAR CV ↗ ]
-          </a>
-          <button
-            id="close-cv-modal"
-            class="border-2 border-neutral-700 bg-neutral-900 text-white hover:bg-[#E61C1C] hover:border-black px-3 py-1.5 text-xs font-black uppercase tracking-wider transition-all shadow-[2px_2px_0px_0px_#000000] cursor-pointer"
-          >
-            [ X ]
-          </button>
-        </div>
-      </div>
-      <!-- Modal Body -->
-      <div class="p-4 bg-neutral-900 flex justify-center items-center flex-1 max-h-[80vh] overflow-hidden">
-        <img src="cv-1.jpg" alt="CV Ramon Ariel Moreno" class="max-w-full max-h-[80vh] w-auto h-auto object-contain border-2 border-black shadow-[4px_4px_0px_0px_#E61C1C]" />
-      </div>
-    </div>
-  </div>
-
 
 
 </body>
